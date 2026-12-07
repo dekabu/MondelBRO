@@ -7,6 +7,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.ViewModel
 import ru.smak.fractal05_405_2026.application.Converter
+import ru.smak.fractal05_405_2026.application.Task6CancelAction
 import ru.smak.fractal05_405_2026.domain.AlgebraicFractal
 import ru.smak.fractal05_405_2026.domain.Plane
 import ru.smak.fractal05_405_2026.ui.rendering.Rect
@@ -40,10 +41,17 @@ class MainViewModel: ViewModel() {
             val xMax = Converter.xScrToCrt(selectionRect.bottomRight!!.x, plane)
             val yMin = Converter.yScrToCrt(selectionRect.bottomRight!!.y, plane)
 
+            cancelAction.save(plane) // сохранение предыдущего состояния, должно быть выше введения нового значения в plane
             plane = plane.copy(xMin, xMax, yMin, yMax)
-
         }
 
         selectionRect = selectionRect.clear()
+    }
+
+    private val cancelAction = Task6CancelAction()
+
+    fun undo() {
+        val previous = cancelAction.undo() ?: return   // если пусто, то ничего не делаем
+        plane = previous.copy(width = plane.width, height = plane.height) // на основе копии previous создаётся новое окно с новыми размерами окна (могли измениться_
     }
 }
