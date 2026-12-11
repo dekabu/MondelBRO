@@ -47,7 +47,11 @@ class MainViewModel: ViewModel() {
 
             if (xMin < xMax && yMin < yMax) {
                 basePlane = plane.copy(xMin, xMax, yMin, yMax)
-                plane = basePlane.copy()
+
+                plane = basePlane.fitToSize(
+                    plane.width,
+                    plane.height
+                )
             }
         }
 
