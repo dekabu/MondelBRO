@@ -34,14 +34,17 @@ class MainViewModel: ViewModel() {
     }
 
     fun clearSelection() {
-        if (selectionRect.isDefined) {
+        if (selectionRect.isDefined &&
+            plane.width > 0 && plane.height > 0) {
             val xMin = Converter.xScrToCrt(selectionRect.topLeft!!.x, plane)
             val yMax = Converter.yScrToCrt(selectionRect.topLeft!!.y, plane)
             val xMax = Converter.xScrToCrt(selectionRect.bottomRight!!.x, plane)
             val yMin = Converter.yScrToCrt(selectionRect.bottomRight!!.y, plane)
 
-            basePlane = plane.copy(xMin, xMax, yMin, yMax)
-            plane = basePlane.copy()
+            if (xMin < xMax && yMin < yMax) {
+                basePlane = plane.copy(xMin, xMax, yMin, yMax)
+                plane = basePlane.copy()
+            }
         }
 
         selectionRect = selectionRect.clear()
