@@ -13,13 +13,13 @@ import ru.smak.fractal05_405_2026.ui.rendering.Rect
 import kotlin.collections.copy
 
 class MainViewModel: ViewModel() {
-    var plane: Plane by mutableStateOf(Plane(
+    private var basePlane = Plane(
         -2.0,
         1.0,
         -1.0,
         1.0
-    ))
-
+    )
+    var plane: Plane by mutableStateOf(basePlane.copy())
     var showSelection by mutableStateOf(false)
 
     var selectionRect by mutableStateOf(Rect())
