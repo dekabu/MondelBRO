@@ -40,8 +40,8 @@ class MainViewModel: ViewModel() {
             val xMax = Converter.xScrToCrt(selectionRect.bottomRight!!.x, plane)
             val yMin = Converter.yScrToCrt(selectionRect.bottomRight!!.y, plane)
 
-            plane = plane.copy(xMin, xMax, yMin, yMax)
-
+            basePlane = plane.copy(xMin, xMax, yMin, yMax)
+            plane = basePlane.copy()
         }
 
         selectionRect = selectionRect.clear()
