@@ -8,6 +8,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.ViewModel
 import ru.smak.fractal05_405_2026.application.Converter
 import ru.smak.fractal05_405_2026.domain.AlgebraicFractal
+import ru.smak.fractal05_405_2026.domain.Complex
 import ru.smak.fractal05_405_2026.domain.Plane
 import ru.smak.fractal05_405_2026.ui.rendering.Rect
 import kotlin.collections.copy
@@ -16,20 +17,27 @@ import kotlinx.coroutines.launch
 import ru.smak.fractal05_405_2026.application.FractalFileManager
 
 class MainViewModel: ViewModel() {
-    var plane: Plane by mutableStateOf(Plane(
-        -2.0,
-        1.0,
-        -1.0,
-        1.0
-    ))
+    private var base: Plane by mutableStateOf(
+        Plane(
+            -2.0,
+            1.0,
+            -1.0,
+            1.0
+        )
+    )
+
+    var plane: Plane by mutableStateOf(base)
 
     var showSelection by mutableStateOf(false)
 
     var selectionRect by mutableStateOf(Rect())
 
+    var juliaPoint: Complex? by mutableStateOf(null)
+
     fun onCanvasSizeChange(size: IntSize) {
         if (size.width <= 0 || size.height <= 0) return
-        plane = plane.copy(width = size.width, height = size.height)
+        plane = base.expandToRatio(size.width.toDouble() / size.height)
+            .copy(width = size.width, height = size.height)
     }
 
     fun addSelectionPoint(point: Offset) {
@@ -42,14 +50,18 @@ class MainViewModel: ViewModel() {
             val yMax = Converter.yScrToCrt(selectionRect.topLeft!!.y, plane)
             val xMax = Converter.xScrToCrt(selectionRect.bottomRight!!.x, plane)
             val yMin = Converter.yScrToCrt(selectionRect.bottomRight!!.y, plane)
-
-            plane = plane.copy(xMin, xMax, yMin, yMax)
-
+            base = base.copy(xMin, xMax, yMin, yMax)
+            plane = base.expandToRatio(plane.width.toDouble() / plane.height)
+                .copy(width = plane.width, height = plane.height)
         }
-
         selectionRect = selectionRect.clear()
     }
 
+    fun selectJuliaPoint(pos: Offset) {
+        juliaPoint = Complex(
+            Converter.xScrToCrt(pos.x, plane),
+            Converter.yScrToCrt(pos.y, plane)
+        )
     fun saveToFile() {
         viewModelScope.launch {
             FractalFileManager.save(plane)
