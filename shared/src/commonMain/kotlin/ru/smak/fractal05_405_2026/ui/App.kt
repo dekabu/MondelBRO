@@ -64,13 +64,6 @@ fun App(
                         viewModel.addSelectionPoint(it.changes.first().position)
                     }
                 }
-                .onPointerEvent(PointerEventType.Release) {
-                    viewModel.showSelection = false
-                    if (!viewModel.selectionRect.isDefined) {
-                        viewModel.selectionRect.point?.let { viewModel.selectJuliaPoint(it) }
-                    }
-                    viewModel.clearSelection()
-                }
                 .clipToBounds()
         ) {
             if (viewModel.showSelection && viewModel.selectionRect.isDefined) {
