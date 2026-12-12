@@ -37,7 +37,6 @@ import ru.smak.fractal05_405_2026.ui.viewmodels.MainViewModel
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.*
 
 @OptIn(ExperimentalComposeUiApi::class)

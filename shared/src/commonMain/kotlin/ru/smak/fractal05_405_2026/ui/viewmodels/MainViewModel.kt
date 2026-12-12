@@ -50,11 +50,10 @@ class MainViewModel: ViewModel() {
             val xMax = Converter.xScrToCrt(selectionRect.bottomRight!!.x, plane)
             val yMin = Converter.yScrToCrt(selectionRect.bottomRight!!.y, plane)
 
+            cancelAction.save(plane)
             base = base.copy(xMin, xMax, yMin, yMax)
             plane = base.expandToRatio(plane.width.toDouble() / plane.height)
                 .copy(width = plane.width, height = plane.height)
-            cancelAction.save(plane)
-
         }
 
         selectionRect = selectionRect.clear()
