@@ -64,7 +64,11 @@ class MainViewModel: ViewModel() {
 
     fun undo() {
         val previous = cancelAction.undo() ?: return   // если пусто, то ничего не делаем
-        plane = previous.copy(width = plane.width, height = plane.height) // на основе копии previous создаётся новое окно с новыми размерами окна (могли измениться_
+        plane = previous.copy(
+            width = plane.width,
+            height = plane.height
+        ) // на основе копии previous создаётся новое окно с новыми размерами окна
+    }
     fun selectJuliaPoint(pos: Offset) {
         juliaPoint = Complex(
             Converter.xScrToCrt(pos.x, plane),
