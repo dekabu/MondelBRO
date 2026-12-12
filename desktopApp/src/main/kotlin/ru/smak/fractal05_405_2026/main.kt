@@ -97,17 +97,14 @@ fun main() = application {
                     }
                 )
             }
-        }
-
-        App(viewModel, painter)
-
-        MenuBar {
             Menu("Файл") {
                 Item("Сохранить как...", onClick = {
                     ImageSaver.saveFractal(viewModel.plane, renderer)
                 })
             }
         }
+
+        App(viewModel, painter)
 
         val jp = viewModel.juliaPoint
         if (jp != null) {
