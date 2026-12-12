@@ -7,6 +7,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.ViewModel
 import ru.smak.fractal05_405_2026.application.Converter
+import ru.smak.fractal05_405_2026.application.Task6CancelAction
 import ru.smak.fractal05_405_2026.domain.AlgebraicFractal
 import ru.smak.fractal05_405_2026.domain.Complex
 import ru.smak.fractal05_405_2026.domain.Plane
@@ -52,12 +53,18 @@ class MainViewModel: ViewModel() {
             base = base.copy(xMin, xMax, yMin, yMax)
             plane = base.expandToRatio(plane.width.toDouble() / plane.height)
                 .copy(width = plane.width, height = plane.height)
+            cancelAction.save(plane)
 
         }
 
         selectionRect = selectionRect.clear()
     }
 
+    private val cancelAction = Task6CancelAction()
+
+    fun undo() {
+        val previous = cancelAction.undo() ?: return   // если пусто, то ничего не делаем
+        plane = previous.copy(width = plane.width, height = plane.height) // на основе копии previous создаётся новое окно с новыми размерами окна (могли измениться_
     fun selectJuliaPoint(pos: Offset) {
         juliaPoint = Complex(
             Converter.xScrToCrt(pos.x, plane),
