@@ -98,7 +98,9 @@ fun main() = application {
                 )
             }
             Menu("Файл") {
-                Item("Сохранить как...", onClick = {
+                Item("Сохранить", onClick = viewModel::saveToFile)
+                Item("Открыть", onClick = viewModel::loadFromFile)
+                Item("Создать изображение", onClick = {
                     ImageSaver.saveFractal(viewModel.plane, renderer)
                 })
             }

@@ -115,18 +115,5 @@ fun App(
                 }
             }
         }
-
-        //TODO: засунуть всё в общую панель с кнопками
-        Row(
-            modifier = Modifier.padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Button(onClick = viewModel::saveToFile) {
-                Text("Сохранить")
-            }
-            Button(onClick = viewModel::loadFromFile) {
-                Text("Открыть")
-            }
-        }
     }
 }
