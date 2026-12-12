@@ -8,6 +8,7 @@ import ru.smak.fractal05_405_2026.domain.AlgebraicFractal
 import ru.smak.fractal05_405_2026.domain.FractalRenderer
 import ru.smak.fractal05_405_2026.domain.Julia
 import ru.smak.fractal05_405_2026.domain.Mandelbrot
+import ru.smak.fractal05_405_2026.saver.ImageSaver
 import ru.smak.fractal05_405_2026.ui.App
 import ru.smak.fractal05_405_2026.ui.rendering.ComposableFractalPainter
 import ru.smak.fractal05_405_2026.ui.viewmodels.MainViewModel
@@ -99,6 +100,14 @@ fun main() = application {
         }
 
         App(viewModel, painter)
+
+        MenuBar {
+            Menu("Файл") {
+                Item("Сохранить как...", onClick = {
+                    ImageSaver.saveFractal(viewModel.plane, renderer)
+                })
+            }
+        }
 
         val jp = viewModel.juliaPoint
         if (jp != null) {
